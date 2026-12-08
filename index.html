@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Media kit Societai</title>
+<meta name="claude:search" content="Media kit interattivo di una rete di pagine social italiane per i brand: video di esempio che partono al tocco, crescita delle views giorno per giorno, schede delle pagine, pubblico per età, brand con cui si è già collaborato e un calcolatore di copertura per pianificare una campagna. Stile rate card gialla e nera, tipo press kit o pagina partnership.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work con un po' di palco: la rate card che un brand apre e si guarda tutta
+   IDEA la parete di schermi verticali di una redazione social: i video sono la prova, i numeri stanno sotto
+   PICTURE la parete di reel che partono al tocco, sopra la massa gialla della crescita
+   COLOUR bianco, inchiostro quasi nero, giallo #ffc828 delle nostre storie a campiture piene; nero per i video
+   TYPE Montserrat 900 (il carattere delle pagine) + Inter
+   LAYOUT fascia gialla con titolo e cifre, poi parete video a tutta larghezza; su telefono i video scorrono di lato */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#141414,#f2f2f2);--soft:light-dark(#5a5a5a,#b0b0b0);--rule:light-dark(#e4e4e4,#2b2b2b);--panel:light-dark(#f8f8f6,#1a1a1a);--y:#ffc828;--yink:#1a1406}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3,.big{font-family:Montserrat,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-weight:900;font-size:clamp(32px,5vw,52px);text-wrap:balance;max-width:17ch}
+h2{font-weight:900;font-size:clamp(24px,3vw,34px);margin-bottom:8px;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 20px;max-width:64ch}
+.top{background:var(--y);color:var(--yink)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:end}
+.lead{font-size:18px;margin:14px 0 0;max-width:48ch}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.kpi .big{font-weight:900;font-size:clamp(30px,4vw,46px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:14px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip:focus-visible,.vid:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.vid{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;cursor:pointer;border:0;padding:0;color:#fff;text-align:left;font:inherit}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.vid .pg{display:inline-block;background:var(--y);color:var(--yink);font:800 12px Montserrat,sans-serif;padding:3px 9px;border-radius:10px;margin-bottom:6px}
+.vid .tt{font:700 15px/1.25 Inter,sans-serif;display:block}
+.vid .vw{font:800 20px Montserrat,sans-serif;display:block;margin-top:4px;white-space:nowrap}
+.vid .play{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
+.vid.on .play{background:var(--y)}
+.tile{display:flex;flex-direction:column;gap:6px;min-width:0}.tile.hide{display:none}
+.tile .src{font:700 13px Inter,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:2px 4px}
+.pc .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pc .links a{font:800 12px Montserrat,sans-serif;padding:6px 10px;border-radius:10px;background:var(--y);color:var(--yink);text-decoration:none}
+.pc .links a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.fig{position:relative;height:320px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;color:var(--ink)}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px}
+.pc{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:18px}
+.pc h3{font-weight:800;font-size:20px}
+.pc .h{font-size:13px;color:var(--soft);margin:4px 0 10px}
+.pc .n{font:900 30px Montserrat,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pc .l{font-size:13px;color:var(--soft)}
+.pc p{font-size:14px;margin:10px 0 0}
+.pc.hl{border-color:var(--y);box-shadow:inset 0 0 0 2px var(--y)}
+.brands{background:var(--ink);color:var(--bg)}
+.brands .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;align-items:center}
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.logo{border:1.5px solid color-mix(in srgb,var(--bg) 30%,transparent);border-radius:14px;min-height:96px;display:grid;place-items:center;font:900 clamp(20px,2.6vw,30px) Montserrat,sans-serif;letter-spacing:.01em;text-align:center;padding:10px}
+.twstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:20px}
+.twstats .big{font-weight:900;font-size:clamp(24px,3vw,34px);color:var(--y);white-space:nowrap}
+.twstats span{font-size:13px;display:block;opacity:.8}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.aud{display:grid;gap:7px}
+.aud div{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px}
+.aud i{display:block;height:12px;background:var(--y);border-radius:2px}
+.aud b{text-align:right;font-variant-numeric:tabular-nums}
+.plan{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:20px}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule);font-size:15px}
+.pl label{display:flex;gap:10px;align-items:center;cursor:pointer}
+.pl input[type=checkbox]{width:22px;height:22px;accent-color:#141414}
+.pl small{color:var(--soft);white-space:nowrap}
+.slider{margin:16px 0 6px}
+.slider input{width:100%;accent-color:#ffc828;height:32px}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.res .big{font-weight:900;font-size:clamp(28px,4vw,42px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.res span{font-size:13px;color:var(--soft)}
+.formats{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:16px}
+.f{border-top:4px solid var(--y);padding-top:12px}
+.f h3{font-weight:800;font-size:18px;margin-bottom:6px}
+.f p{font-size:15px;color:var(--soft);margin:0}
+.foot{background:var(--y);color:var(--yink)}
+.foot a{color:var(--yink);font-weight:700}
+@media(max-width:860px){.top .wrap,.brands .wrap,.grid2{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.wall{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px}.tile{flex:0 0 62%;scroll-snap-align:start}.logos{grid-template-columns:minmax(0,1fr)}.logo{min-height:64px}.fig{height:250px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section class="band top">
+ <div class="wrap">
+  <div>
+   <h1>La rete italiana che in una settimana è passata da 1.200 a 193.000 views al giorno</h1>
+   <p class="lead">Otto pagine di video brevi su Instagram, YouTube e TikTok: cani, true crime, corpo umano, wrestling, motori e soldi. Pubblico italiano e adulto, che guarda i video fino in fondo.</p>
+  </div>
+  <div class="kpis">
+   <div class="kpi"><div class="big" data-n="581700">581.700</div><span>views in 7 giorni (1-7 dic 2026)</span></div>
+   <div class="kpi"><div class="big" data-n="193222">193.222</div><span>views nel giorno migliore</span></div>
+   <div class="kpi"><div class="big">98%</div><span>pubblico dall'Italia</span></div>
+   <div class="kpi"><div class="big">68%</div><span>di ogni video visto in media (Il tuo cane, YouTube)</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Guarda cosa facciamo</h2>
+  <p class="sub">Tocca un video per farlo partire con l'audio. Sono estratti di 10 secondi dei video pubblicati, con le views che hanno fatto. Sotto ogni video c'è il link al post originale.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filtra per pagina"></div>
+  <div class="wall" id="wall"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Views al giorno su tutta la rete</h2>
+  <div class="fig"><svg id="g" role="img" aria-label="Views giornaliere dal 30 novembre al 7 dicembre 2026"></svg></div>
+  <p class="note">Somma delle views del giorno su Instagram, YouTube e TikTok di tutte le pagine, raccolte ogni ora dalle piattaforme. Il 7/12 è parziale (fino alle 22:30).</p>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Le pagine</h2>
+  <p class="sub">Views degli ultimi 7 giorni (1-7 dicembre 2026), tutte le piattaforme insieme.</p>
+  <div class="pages" id="pages"></div>
+ </div>
+</section>
+
+<section class="band brands">
+ <div class="wrap">
+  <div>
+   <h2>Hanno già lavorato con noi</h2>
+   <p style="margin:8px 0 0;max-width:46ch;opacity:.85">Collaborazioni fatte da Tony Wrestling, il canale con cui è nata la rete: wrestling e sport da combattimento raccontati in italiano dal 2024.</p>
+   <div class="twstats">
+    <div><div class="big">6,4 mln</div><span>views totali su TikTok</span></div>
+    <div><div class="big">530.000</div><span>views del video TikTok più visto</span></div>
+    <div><div class="big">11.000</div><span>follower su TikTok</span></div>
+    <div><div class="big">2,3 mln</div><span>views totali su YouTube</span></div>
+   </div>
+  </div>
+  <div class="logos">
+   <div class="logo">Prozis</div>
+   <div class="logo">NordVPN</div>
+   <div class="logo">Vitastrong</div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap grid2">
+  <div>
+   <h2>Chi ci guarda</h2>
+   <p class="sub">Spettatori YouTube per età, novembre-dicembre 2026.</p>
+   <h3 style="font-size:18px;margin-bottom:10px">Il tuo cane spiega · 52% donne</h3>
+   <div class="aud" id="aud1"></div>
+   <h3 style="font-size:18px;margin:22px 0 10px">Tony's Crime · 72% uomini</h3>
+   <div class="aud" id="aud2"></div>
+  </div>
+  <div>
+   <h2>Pianifica una campagna</h2>
+   <p class="sub">Scegli le pagine e quanti video. La stima usa le views medie per video dell'ultima settimana: è un'indicazione, non una garanzia.</p>
+   <div class="plan">
+    <div id="plist"></div>
+    <div class="slider"><label for="nv" style="font-weight:600">Video per pagina: <b id="nvv">3</b></label><input id="nv" type="range" min="1" max="10" value="3"></div>
+    <div class="res">
+     <div><div class="big" id="rv">0</div><span>views stimate</span></div>
+     <div><div class="big" id="rp">0</div><span>video pubblicati (IG + YouTube contano come 1)</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Come lavoriamo con i brand</h2>
+  <p class="sub">Ogni contenuto sponsorizzato è segnalato come pubblicità. Prezzi e calendario su richiesta, tranne il pacchetto rete con il suo prezzo di lancio.</p>
+  <div class="formats">
+   <div class="f"><h3>Reel o short dedicato</h3><p>Un video costruito intorno al prodotto, nello stile della pagina, su Instagram e YouTube insieme.</p></div>
+   <div class="f"><h3>Integrazione nel video</h3><p>Il prodotto entra nel racconto di un episodio, con menzione chiara e codice sconto in descrizione.</p></div>
+   <div class="f"><h3>Storie con link</h3><p>Una sequenza di storie dopo il reel, con il link al prodotto e un sondaggio per il pubblico.</p></div>
+   <div class="f"><h3>Pacchetto rete · 400 €</h3><p>Lo stesso brand su 4-5 pagine della rete: un reel per pagina su Instagram e YouTube, storie con link su ognuna e i numeri reali dopo 7 giorni. Prezzo di lancio per i primi brand.</p></div>
+   <div class="f"><h3>Serie a puntate</h3><p>Una mini serie in più episodi "in collaborazione con", con il seguito annunciato a ogni puntata.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band foot">
+ <div class="wrap">
+  <h2>Parliamone</h2>
+  <p style="margin:6px 0 0">Scrivici in DM su Instagram a <a href="https://www.instagram.com/iltuocane.spiega/">@iltuocane.spiega</a>, <a href="https://www.instagram.com/tonys.crime/">@tonys.crime</a> o <a href="https://www.tiktok.com/@tonywrestlingita">@tonywrestlingita</a>. Numeri aggiornati al 7 dicembre 2026.</p>
+ </div>
+</section>
+
+<script>
+{
+const V=[
+ {f:'cane_vede',p:'Il tuo cane',k:'cane',t:'Ecco come ti vede il tuo cane quando torni a casa',v:118485,u:'https://www.instagram.com/reel/DgiFZXxIKNu/'},
+ {f:'hvman_dna',p:'HVMAN',k:'corpo',t:'Prova a casa: il tuo DNA in un bicchiere',v:71736,u:'https://www.youtube.com/shorts/8tR9blyl37U'},
+ {f:'tw_oba',p:'Tony Wrestling',k:'wrestling',t:'Oba vs Roman',v:73011,u:'https://www.youtube.com/shorts/u6TDbxTJtQY'},
+ {f:'hvman_mignolo',p:'HVMAN',k:'corpo',t:'Prova a piegare solo il mignolo',v:30574,u:'https://www.youtube.com/shorts/DVzSeE2EiuI'},
+ {f:'cane_tornando',p:'Il tuo cane',k:'cane',t:'Come fa il tuo cane a sapere che stai tornando?',v:8606,u:'https://www.instagram.com/reel/Dgf8H2js1sf/'},
+ {f:'hvman_respiro',p:'HVMAN',k:'corpo',t:'Da adesso respiri a mano',v:7247,u:'https://www.youtube.com/shorts/mkMeE3_BhQU'},
+ {f:'auto_kw',p:'700 cavalli',k:'motori',t:'Cavalli o kilowatt?',v:5196,u:'https://www.instagram.com/reel/DgnjhipBB1G/'},
+ {f:'storie_giro',p:'Storie in 60 secondi',k:'storie',t:'Perché il giro della morte non è un cerchio perfetto?',v:3142,u:'https://www.youtube.com/shorts/33SIOiHKaIc'},
+ {f:'cane_occhi',p:'Il tuo cane',k:'cane',t:'Fissare negli occhi un cane che non conosci',v:2863,u:'https://www.instagram.com/reel/DgkOqnTPexB/'},
+ {f:'storie_semaforo',p:'Storie in 60 secondi',k:'storie',t:'Perché il primo semaforo della storia è esploso?',v:2666,u:'https://www.youtube.com/shorts/Far2YUGA6AI'},
+ {f:'crime_zodiac',p:"Tony's Crime",k:'crime',t:'Il caso Zodiac',v:2082,u:'https://www.instagram.com/reel/DgDnGj3RqSP/'},
+ {f:'crime_circeo',p:"Tony's Crime",k:'crime',t:'Il massacro del Circeo',v:1914,u:'https://www.instagram.com/reel/DgC31GoxCUY/'},
+ {f:'crime_luna',p:"Tony's Crime",k:'crime',t:'Siamo andati davvero sulla Luna?',v:1666,u:'https://www.instagram.com/reel/Df9nONzxm6x/'},
+ {f:'soldi_caffe',p:'Soldi in casa',k:'soldi',t:'Piccolo, medio o grande: quale conviene?',v:1487,u:'https://www.instagram.com/reel/Dgf8AlpIzaT/'},
+ {f:'auto_gomme',p:'700 cavalli',k:'motori',t:'Perché le gomme da corsa sono lisce?',v:1475,u:'https://www.instagram.com/reel/DgpzzAdoup2/'},
+ {f:'soldi_paese',p:'Soldi in casa',k:'soldi',t:'Stessa confezione, in un altro paese dentro c\'è meno',v:1310,u:'https://www.instagram.com/reel/Dgnjl9XI6oQ/'},
+ {f:'quiz_corpo',p:'Cinque Domande',k:'quiz',t:'5 domande sul corpo umano: arrivi a 5?',v:1206,u:'https://www.youtube.com/shorts/RSmQuxk7Bxc'},
+ {f:'cane_tazza',p:'Il tuo cane',k:'cane',t:'Fai questa prova: indica una tazza al tuo cane',v:0,u:'https://www.instagram.com/iltuocane.spiega/'}];
+const C=[['tutte','Tutte'],['cane','Cani'],['crime','True crime'],['wrestling','Wrestling'],['corpo','Corpo umano'],['motori','Motori'],['storie','Storie'],['soldi','Soldi'],['quiz','Quiz']];
+const P=[
+ {n:'Il tuo cane spiega',lk:[['Instagram','https://www.instagram.com/iltuocane.spiega/'],['YouTube','https://www.youtube.com/@iltuocanespiega']],h:'@iltuocane.spiega · YouTube iltuocanespiega',w:198328,m:6010,hl:1,d:'Comportamento del cane spiegato con video 3D e uno studio scientifico in descrizione.'},
+ {n:'HVMAN',lk:[['Instagram','https://www.instagram.com/hvman.it/'],['YouTube','https://www.youtube.com/@hvmannw']],h:'Corpo umano · YouTube e Instagram',w:153647,m:6984,d:'Curiosità sul corpo da provare subito a casa, in animazione 3D.'},
+ {n:'Tony Wrestling',lk:[['TikTok','https://www.tiktok.com/@tonywrestlingita'],['YouTube','https://www.youtube.com/@tonywrestling'],['Instagram','https://www.instagram.com/tony.wrestlingita/']],h:'@tonywrestlingita · TikTok, YouTube, Instagram',w:143678,m:3421,hl:1,d:'Wrestling raccontato in italiano, con collaborazioni con altri creator.'},
+ {n:'700 cavalli',lk:[['Instagram','https://www.instagram.com/700cavallii/'],['YouTube','https://www.youtube.com/@700cavalli.spiega']],h:'Motori · Instagram e YouTube',w:35793,m:1053,d:'Come funzionano le auto, spiegato semplice.'},
+ {n:'Storie in 60 secondi',lk:[['YouTube','https://www.youtube.com/@storiein60secondi-n9u']],h:'YouTube',w:17579,m:1953,d:'Storie vere del passato in un minuto.'},
+ {n:'Soldi in casa',lk:[['Instagram','https://www.instagram.com/soldiincasa.spiega/'],['YouTube','https://www.youtube.com/@soldiincasa']],h:'Instagram e YouTube',w:15074,m:580,d:'Prezzi, tasse e risparmio di tutti i giorni.'},
+ {n:'Quiz e indovinelli',lk:[['Cinque Domande','https://www.youtube.com/@cinquedomandequiz'],['Quattro Indizi','https://www.youtube.com/@quattroindizitrovalaparola']],h:'Cinque Domande · Quattro Indizi, YouTube',w:10050,m:718,d:'Indovinelli e sfide visive che fanno discutere nei commenti.'},
+ {n:"Tony's Crime",lk:[['Instagram','https://www.instagram.com/tonys.crime/'],['YouTube','https://www.youtube.com/@tonyscrime']],h:'@tonys.crime · YouTube @TonysCrime',w:null,m:700,hl:1,d:'Casi italiani e misteri, short ogni giorno e dossier lunghi su YouTube. 17.216 views su YouTube e 21.511 sugli ultimi 26 reel.'}];
+const A1=[['13-17',10.8],['18-24',3.3],['25-34',13],['35-44',28],['45-54',23.2],['55-64',12.6],['65+',9.1]];
+const A2=[['13-17',1.7],['25-34',4.2],['35-44',10.5],['45-54',21.2],['55-64',27.4],['65+',35.1]];
+const G=[['30/11',1238],['1/12',2286],['2/12',13538],['3/12',30040],['4/12',61345],['5/12',157358],['6/12',193222],['7/12',123911]];
+const it=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const $=id=>document.getElementById(id);
+const play='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>';
+const pause='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="4" height="12" fill="currentColor"/><rect x="9" y="2" width="4" height="12" fill="currentColor"/></svg>';
+$('wall').innerHTML=V.map((x,i)=>`<div class="tile" data-k="${x.k}"><button class="vid" data-k="${x.k}" data-i="${i}" aria-label="Riproduci: ${x.t}"><video src="v/${x.f}.mp4" poster="v/${x.f}.jpg" muted playsinline loop preload="none"></video><span class="play">${play}</span><span class="cap"><span class="pg">${x.p}</span><span class="tt">${x.t}</span><span class="vw">${x.v?it(x.v)+' views':'in uscita l\'8/12'}</span></span></button><a class="src" href="${x.u}" target="_blank" rel="noopener">${x.u.includes('youtube')?'Guarda su YouTube':'Guarda su Instagram'} ↗</a></div>`).join('');
+const vids=[...document.querySelectorAll('.vid')];
+const stopAll=ex=>vids.forEach(b=>{if(b!==ex){const v=b.querySelector('video');v.pause();v.muted=true;b.classList.remove('on');b.querySelector('.play').innerHTML=play}});
+vids.forEach(b=>{const v=b.querySelector('video');
+ b.addEventListener('click',()=>{if(b.classList.contains('on')){v.pause();b.classList.remove('on');b.querySelector('.play').innerHTML=play;return}
+  stopAll(b);v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});b.classList.add('on');b.querySelector('.play').innerHTML=pause});
+ b.addEventListener('mouseenter',()=>{if(!b.classList.contains('on')&&matchMedia('(hover:hover)').matches){v.muted=true;v.play().catch(()=>{})}});
+ b.addEventListener('mouseleave',()=>{if(!b.classList.contains('on'))v.pause()})});
+$('chips').innerHTML=C.map((c,i)=>`<button class="chip" data-k="${c[0]}" aria-pressed="${i?'false':'true'}">${c[1]}</button>`).join('');
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;
+ document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));
+ document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('hide',c.dataset.k!=='tutte'&&b.dataset.k!==c.dataset.k));stopAll(null)});
+$('pages').innerHTML=P.map(p=>`<div class="pc${p.hl?' hl':''}"><h3>${p.n}</h3><div class="h">${p.h}</div><div class="n">${p.w?it(p.w):'nuova'}</div><div class="l">${p.w?'views in 7 giorni':'pagina lanciata a novembre 2026'} · circa ${it(p.m)} views a video</div><p>${p.d}</p><div class="links">${p.lk.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div></div>`).join('');
+const aud=(id,d)=>{const m=Math.max(...d.map(x=>x[1]));$(id).innerHTML=d.map(x=>`<div><span>${x[0]}</span><i style="width:${x[1]/m*100}%"></i><b>${String(x[1]).replace('.',',')}%</b></div>`).join('')};
+aud('aud1',A1);aud('aud2',A2);
+$('plist').innerHTML=P.map((p,i)=>`<div class="pl"><label><input type="checkbox" id="pp${i}" ${p.hl?'checked':''}> ${p.n}</label><small>~${it(p.m)} a video</small></div>`).join('');
+const calc=()=>{const n=+$('nv').value;$('nvv').textContent=n;let v=0,c=0;P.forEach((p,i)=>{if($('pp'+i).checked){v+=p.m*n;c+=n}});$('rv').textContent=it(v);$('rp').textContent=c};
+$('plist').addEventListener('change',calc);$('nv').addEventListener('input',calc);calc();
+const s=$('g');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,L=W<520?44:64,R=W<520?16:40,T=34,B=34,max=200000;
+ const x=i=>L+i*(W-L-R)/(G.length-1),y=v=>T+(H-T-B)*(1-v/max);
+ const area=`M${x(0)},${y(0)}`+G.map((g,i)=>`L${x(i)},${y(g[1])}`).join('')+`L${x(G.length-1)},${y(0)}Z`;
+ const ticks=[0,50000,100000,150000,200000].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".12"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="13" fill="currentColor" fill-opacity=".6">${v?(v/1000)+'k':'0'}</text>`).join('');
+ const lab=G.map((g,i)=>(W<520&&i%2)?'':`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="13" fill="currentColor" fill-opacity=".7">${g[0]}</text>`).join('');
+ s.innerHTML=ticks+`<path d="${area}" fill="#ffc828"/><polyline points="${G.map((g,i)=>x(i)+','+y(g[1])).join(' ')}" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="${x(6)}" cy="${y(G[6][1])}" r="5" fill="currentColor"/><text x="${x(6)-10}" y="${y(G[6][1])-12}" text-anchor="end" font-size="14" font-weight="700" fill="currentColor" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">193.222 il 6/12</text>`+lab};
+const ro=new ResizeObserver(draw);ro.observe(s);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=it(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+}
+</script>
+</body>
+</html>
